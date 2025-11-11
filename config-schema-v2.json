@@ -1,0 +1,121 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "PageRelay Configuration Schema v2",
+  "description": "Configuration with per-URL field selection",
+  "type": "object",
+  "properties": {
+    "backendUrl": {
+      "type": "string",
+      "description": "The backend URL to send page data to",
+      "format": "uri"
+    },
+    "urlConfigs": {
+      "type": "array",
+      "description": "Array of URL-specific configurations",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Friendly name for this configuration (e.g., 'Health Meetings', 'GitHub Issues')"
+          },
+          "urlPattern": {
+            "type": "string",
+            "description": "URL pattern to match (supports wildcards)"
+          },
+          "fields": {
+            "type": "object",
+            "description": "Which fields to collect for this URL pattern",
+            "properties": {
+              "url": { "type": "boolean" },
+              "title": { "type": "boolean" },
+              "metaDescription": { "type": "boolean" },
+              "selectedText": { "type": "boolean" },
+              "htmlSnapshot": { "type": "boolean" },
+              "timestamp": { "type": "boolean" }
+            }
+          },
+          "customFields": {
+            "type": "array",
+            "description": "Custom CSS selectors to extract specific data",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "description": "Name of the custom field (e.g., 'meetingTime', 'price')"
+                },
+                "selector": {
+                  "type": "string",
+                  "description": "CSS selector to find the element (e.g., '.meeting-time', '#price')"
+                },
+                "attribute": {
+                  "type": "string",
+                  "description": "Attribute to extract (e.g., 'textContent', 'href', 'value')",
+                  "default": "textContent"
+                }
+              },
+              "required": ["name", "selector"]
+            }
+          }
+        },
+        "required": ["name", "urlPattern", "fields"]
+      }
+    }
+  },
+  "examples": [
+    {
+      "backendUrl": "http://localhost:3000/api/page-data",
+      "urlConfigs": [
+        {
+          "name": "Health Website Meetings",
+          "urlPattern": "https://health.example.com/meetings/*",
+          "fields": {
+            "url": true,
+            "title": true,
+            "metaDescription": false,
+            "selectedText": false,
+            "htmlSnapshot": false,
+            "timestamp": true
+          },
+          "customFields": [
+            {
+              "name": "meetingTime",
+              "selector": ".meeting-time",
+              "attribute": "textContent"
+            },
+            {
+              "name": "doctorName",
+              "selector": ".doctor-name",
+              "attribute": "textContent"
+            }
+          ]
+        },
+        {
+          "name": "Shopping - Product Pages",
+          "urlPattern": "https://shop.example.com/product/*",
+          "fields": {
+            "url": true,
+            "title": true,
+            "metaDescription": true,
+            "selectedText": false,
+            "htmlSnapshot": false,
+            "timestamp": true
+          },
+          "customFields": [
+            {
+              "name": "price",
+              "selector": ".product-price",
+              "attribute": "textContent"
+            },
+            {
+              "name": "availability",
+              "selector": ".stock-status",
+              "attribute": "textContent"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

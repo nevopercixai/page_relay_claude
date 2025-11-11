@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>PageRelay Configuration</title>
+  <style>
+    body {
+      width: 600px;
+      min-height: 500px;
+      padding: 20px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      font-size: 14px;
+      color: #333;
+    }
+    h1 {
+      font-size: 20px;
+      margin: 0 0 20px 0;
+      color: #333;
+      border-bottom: 2px solid #4285f4;
+      padding-bottom: 10px;
+    }
+    h2 {
+      font-size: 16px;
+      margin: 20px 0 10px 0;
+      color: #555;
+    }
+    .section {
+      margin-bottom: 25px;
+    }
+    label {
+      display: block;
+      margin-bottom: 5px;
+      color: #555;
+      font-weight: 500;
+      font-size: 13px;
+    }
+    input[type="url"], input[type="text"] {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      box-sizing: border-box;
+      font-size: 13px;
+    }
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: #4285f4;
+    }
+    .button-primary {
+      padding: 10px 20px;
+      background-color: #4285f4;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 500;
+    }
+    .button-primary:hover {
+      background-color: #357ae8;
+    }
+    .button-secondary {
+      padding: 8px 16px;
+      background-color: #f0f0f0;
+      color: #333;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .button-secondary:hover {
+      background-color: #e0e0e0;
+    }
+    .button-danger {
+      padding: 6px 12px;
+      background-color: #dc3545;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+    .button-danger:hover {
+      background-color: #c82333;
+    }
+    .button-success {
+      padding: 6px 12px;
+      background-color: #28a745;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+    .status {
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 4px;
+      font-size: 12px;
+      display: none;
+    }
+    .status.success {
+      background-color: #d4edda;
+      color: #155724;
+      display: block;
+    }
+    .status.error {
+      background-color: #f8d7da;
+      color: #721c24;
+      display: block;
+    }
+    .url-config-list {
+      margin-top: 15px;
+    }
+    .url-config-item {
+      background-color: #f8f9fa;
+      border: 1px solid #e0e0e0;
+      border-radius: 6px;
+      padding: 15px;
+      margin-bottom: 15px;
+    }
+    .url-config-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .url-config-name {
+      font-weight: 600;
+      font-size: 15px;
+      color: #333;
+    }
+    .url-config-pattern {
+      font-size: 12px;
+      color: #666;
+      font-family: monospace;
+      background: #e9ecef;
+      padding: 3px 8px;
+      border-radius: 3px;
+      margin-top: 5px;
+    }
+    .url-config-fields {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+      font-size: 12px;
+    }
+    .field-badge {
+      background-color: #4285f4;
+      color: white;
+      padding: 4px 8px;
+      border-radius: 3px;
+      font-size: 11px;
+    }
+    .custom-field-badge {
+      background-color: #28a745;
+      color: white;
+      padding: 4px 8px;
+      border-radius: 3px;
+      font-size: 11px;
+    }
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.5);
+      z-index: 1000;
+    }
+    .modal.active {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-content {
+      background-color: white;
+      padding: 25px;
+      border-radius: 8px;
+      width: 500px;
+      max-height: 80vh;
+      overflow-y: auto;
+    }
+    .modal-header {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 20px;
+      color: #333;
+    }
+    .form-group {
+      margin-bottom: 15px;
+    }
+    .form-group label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: 500;
+    }
+    .form-group input {
+      width: 100%;
+    }
+    .checkbox-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .checkbox-item {
+      display: flex;
+      align-items: center;
+    }
+    .checkbox-item input[type="checkbox"] {
+      margin-right: 8px;
+      width: 16px;
+      height: 16px;
+    }
+    .checkbox-item label {
+      margin: 0;
+      font-weight: normal;
+      cursor: pointer;
+    }
+    .custom-fields-section {
+      margin-top: 20px;
+      padding-top: 15px;
+      border-top: 1px solid #dee2e6;
+    }
+    .custom-field-item {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 10px;
+      align-items: flex-end;
+    }
+    .custom-field-item input {
+      flex: 1;
+    }
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+      justify-content: flex-end;
+    }
+    .info-box {
+      background-color: #e3f2fd;
+      border-left: 4px solid #4285f4;
+      padding: 10px;
+      margin-top: 10px;
+      font-size: 12px;
+      color: #555;
+      border-radius: 4px;
+    }
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: #999;
+      font-size: 14px;
+    }
+    .tabs {
+      display: flex;
+      gap: 5px;
+      margin-bottom: 20px;
+      border-bottom: 2px solid #e0e0e0;
+    }
+    .tab {
+      padding: 10px 20px;
+      background-color: transparent;
+      border: none;
+      border-bottom: 3px solid transparent;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+      color: #666;
+    }
+    .tab:hover {
+      color: #4285f4;
+    }
+    .tab.active {
+      color: #4285f4;
+      border-bottom-color: #4285f4;
+    }
+    .tab-content {
+      display: none;
+    }
+    .tab-content.active {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <h1>PageRelay Configuration</h1>
+
+  <!-- Storage quota indicator -->
+  <div id="storageQuota" style="margin-bottom: 15px; padding: 8px; border-radius: 4px; font-size: 12px; display: none;">
+    <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+      <span>Storage Used:</span>
+      <span id="storagePercent">0%</span>
+    </div>
+    <div style="width: 100%; height: 6px; background: #e0e0e0; border-radius: 3px; overflow: hidden;">
+      <div id="storageBar" style="height: 100%; background: #4285f4; width: 0%; transition: width 0.3s, background 0.3s;"></div>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="general">General</button>
+    <button class="tab" data-tab="urlconfigs">URL Configurations</button>
+  </div>
+
+  <!-- General Tab -->
+  <div class="tab-content active" data-content="general">
+    <div class="section">
+      <label for="backendUrl">Backend URL:</label>
+      <input type="url" id="backendUrl" placeholder="http://localhost:3000/api/page-data">
+      <div class="info-box">
+        Enter the URL where page data should be sent via POST request.
+      </div>
+    </div>
+
+    <button class="button-primary" id="saveGeneral">Save Backend URL</button>
+    <div id="status" class="status"></div>
+  </div>
+
+  <!-- URL Configurations Tab -->
+  <div class="tab-content" data-content="urlconfigs">
+    <div class="section">
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <h2 style="margin: 0;">URL-Specific Configurations</h2>
+        <button class="button-secondary" id="addUrlConfig">+ Add Configuration</button>
+      </div>
+
+      <div class="info-box" style="margin-top: 15px;">
+        Create different field configurations for different websites.<br>
+        <strong>Example:</strong> Collect only "meetings" info from your health website, or "price" from shopping sites.
+      </div>
+
+      <div class="url-config-list" id="urlConfigList">
+        <div class="empty-state">
+          No URL configurations yet.<br>
+          Click "Add Configuration" to create one.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add/Edit URL Config Modal -->
+  <div class="modal" id="urlConfigModal">
+    <div class="modal-content">
+      <div class="modal-header" id="modalTitle">Add URL Configuration</div>
+
+      <div class="form-group">
+        <label for="configName">Configuration Name:</label>
+        <input type="text" id="configName" placeholder="e.g., Health Meetings, GitHub Issues">
+      </div>
+
+      <div class="form-group">
+        <label for="configPattern">URL Pattern:</label>
+        <input type="text" id="configPattern" placeholder="e.g., https://health.example.com/meetings/*">
+        <div id="patternPreview" style="margin-top: 8px; font-size: 12px; color: #666;"></div>
+      </div>
+
+      <div class="form-group">
+        <label>Standard Fields to Collect:</label>
+        <div class="checkbox-group">
+          <div class="checkbox-item">
+            <input type="checkbox" id="config-field-url" checked>
+            <label for="config-field-url">URL</label>
+          </div>
+          <div class="checkbox-item">
+            <input type="checkbox" id="config-field-title" checked>
+            <label for="config-field-title">Title</label>
+          </div>
+          <div class="checkbox-item">
+            <input type="checkbox" id="config-field-metaDescription">
+            <label for="config-field-metaDescription">Meta Description</label>
+          </div>
+          <div class="checkbox-item">
+            <input type="checkbox" id="config-field-selectedText">
+            <label for="config-field-selectedText">Selected Text</label>
+          </div>
+          <div class="checkbox-item">
+            <input type="checkbox" id="config-field-htmlSnapshot">
+            <label for="config-field-htmlSnapshot">HTML Snapshot</label>
+          </div>
+          <div class="checkbox-item">
+            <input type="checkbox" id="config-field-timestamp" checked>
+            <label for="config-field-timestamp">Timestamp</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="custom-fields-section">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+          <label style="margin: 0;">Custom Fields (CSS Selectors):</label>
+          <button class="button-success" id="pickFieldsBtn" style="padding: 6px 12px; font-size: 12px;">
+            🎯 Pick Fields from Page
+          </button>
+        </div>
+        <div class="info-box" style="margin-bottom: 10px;">
+          <strong>Option 1:</strong> Click "Pick Fields from Page" to visually select elements<br>
+          <strong>Option 2:</strong> Manually add CSS selectors below
+        </div>
+        <div id="customFieldsList"></div>
+        <button class="button-secondary" id="addCustomField" style="margin-top: 10px;">+ Add Custom Field Manually</button>
+      </div>
+
+      <div class="modal-actions">
+        <button class="button-secondary" id="cancelModal">Cancel</button>
+        <button class="button-primary" id="saveUrlConfig">Save Configuration</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="utils.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

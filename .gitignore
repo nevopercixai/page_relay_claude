@@ -1,0 +1,222 @@
+# PageRelay Browser Extension - .gitignore
+
+# =============================================================================
+# Private & Sensitive Files
+# =============================================================================
+
+# Claude Code settings (may contain API keys or local preferences)
+.claude/
+.claude-code/
+
+# Environment files with secrets
+.env
+.env.local
+.env.*.local
+*.env
+
+# API keys or credentials
+credentials.json
+secrets.json
+config.local.json
+*-credentials.*
+
+# Private notes or documentation
+PRIVATE*.md
+TODO-private.md
+notes-private.txt
+
+# =============================================================================
+# Development & Testing Files
+# =============================================================================
+
+# Test backend server (user-specific)
+test-backend.js
+
+# Test pages (development only)
+test-page.html
+example-*.html
+
+# Test scripts
+test-*.js
+run-cursor-tests.js
+run-tests.js
+
+# Debugging logs
+debug.log
+*.log
+
+# =============================================================================
+# IDE & Editor Files
+# =============================================================================
+
+# Visual Studio Code
+.vscode/
+*.code-workspace
+
+# JetBrains IDEs (WebStorm, IntelliJ, etc.)
+.idea/
+*.iml
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# Vim
+*.swp
+*.swo
+*~
+
+# Emacs
+*~
+\#*\#
+.\#*
+
+# =============================================================================
+# Operating System Files
+# =============================================================================
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+*.stackdump
+[Dd]esktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# Linux
+*~
+.directory
+.Trash-*
+
+# =============================================================================
+# Node.js & Dependencies (if using npm for testing)
+# =============================================================================
+
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# =============================================================================
+# Build & Distribution Files
+# =============================================================================
+
+# Compiled/minified files (if you add a build step later)
+dist/
+build/
+*.min.js
+*.min.css
+
+# Source maps
+*.map
+
+# Compressed archives
+*.zip
+*.tar.gz
+*.rar
+*.7z
+
+# Distribution packages (built extensions)
+*.crx
+*.xpi
+*.nex
+
+# =============================================================================
+# Temporary Files
+# =============================================================================
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.temp
+*.cache
+
+# Backup files
+*.bak
+*.backup
+*-backup.*
+*-old.*
+
+# =============================================================================
+# Documentation Generation
+# =============================================================================
+
+# Generated documentation
+docs/generated/
+jsdoc/
+typedoc/
+
+# =============================================================================
+# Version Control
+# =============================================================================
+
+# Git merge files
+*.orig
+
+# Patch files
+*.patch
+*.diff
+
+# =============================================================================
+# Chrome/Edge Extension Specific
+# =============================================================================
+
+# Chrome extension development files
+.chrome/
+
+# Key file (NEVER commit this - used for publishing to Chrome Web Store)
+*.pem
+
+# Store listings and promotional materials (usually kept separately)
+store-listing/
+screenshots-store/
+promotional-images/
+
+# =============================================================================
+# Coverage & Testing
+# =============================================================================
+
+# Test coverage reports
+coverage/
+*.coverage
+.nyc_output/
+lcov.info
+
+# Jest
+jest.config.js
+
+# =============================================================================
+# Optional: Keep Certain Test Files
+# =============================================================================
+
+# If you want to version control some test files, negate them:
+# !test-example.html
+
+# =============================================================================
+# Project-Specific Exclusions
+# =============================================================================
+
+# Icon generation utilities (development-only)
+create-icons.html
+create-icons-direct.js
+generate-icons-*.js
+
+# Comparison documents (development-only)
+COMPARISON.md
+
+# Local settings
+settings.local.json
